@@ -9,8 +9,8 @@ for i in range(32):
   w.append(r2*4+(f2-(r2&1))//2 if 0<=r2<8 and 0<=f2<8 else -1)
  NB.append(w)
 NM=[FL[2*(i%4)+(i//4&1)]+str(i//4+1)for i in range(32)]
-MV=[100+7*(i//4)+(12 if i//4==6 else 0)+(6 if i<4 else 0)for i in range(32)]
-KV=[195+(8 if 8<=i<24 else 0)for i in range(32)]
+MV=[100+7*(i//4)+(12 if i//4==6 else 0)+(6 if i<4 else 0)+(3 if 2<=2*(i%4)+(i//4&1)<=5 else 0)for i in range(32)]
+KV=[175+(8 if 8<=i<24 else 0)for i in range(32)]
 def gen(b,s):
  cp,qt=[],[]
  for i in range(32):
@@ -56,7 +56,7 @@ def ev(b):
   elif p==-1:s-=MV[31-i]
   elif p:s-=KV[31-i]
  return s
-M=100000;CAP=8000;TT={};nd=[0]
+M=100000;CAP=10000;TT={};nd=[0]
 class X(Exception):pass
 def sr(b,s,dep,a,be,ncp,ply):
  nd[0]+=1
